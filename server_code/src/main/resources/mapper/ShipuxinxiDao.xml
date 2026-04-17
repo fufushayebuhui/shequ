@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.ShipuxinxiDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.ShipuxinxiEntity" id="shipuxinxiMap">
+        <result property="shipumingcheng" column="shipumingcheng"/>
+        <result property="fengmian" column="fengmian"/>
+        <result property="shicaimingcheng" column="shicaimingcheng"/>
+        <result property="shipuxiangqing" column="shipuxiangqing"/>
+        <result property="pengrenbuzhou" column="pengrenbuzhou"/>
+        <result property="yonghuzhanghao" column="yonghuzhanghao"/>
+        <result property="yonghuxingming" column="yonghuxingming"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.ShipuxinxiView" >
+
+		SELECT  shipuxinxi.* FROM shipuxinxi  shipuxinxi 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.ShipuxinxiView" >
+		SELECT * FROM shipuxinxi  shipuxinxi <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+</mapper>
